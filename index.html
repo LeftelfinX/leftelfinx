@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LeftelfinX // homelab terminal</title>
+<meta name="description" content="LeftelfinX: Arch Linux, Proxmox, TrueNAS, Docker, OpenWrt mesh. A live map of my homelab and projects.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐈</text></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<canvas id="mx"></canvas>
+
+<header class="hero">
+  <span class="glitch" data-t="LEFTELFINX">LEFTELFINX</span>
+  <p class="d">homelab terminal // Arch · Proxmox · TrueNAS · Docker · OpenWrt // Taiwan 🐈 // Miao says hi</p>
+  <nav class="chips"><a href="#net">network</a><a href="#term">terminal</a><a href="#work">projects</a><a href="https://github.com/LeftelfinX" target="_blank" rel="noopener">github</a></nav>
+</header>
+
+<main>
+<section id="net" class="panel">
+  <h2>// live network map <span class="d">(click any device to ssh into it)</span></h2>
+  <div class="mapwrap">
+  <svg id="map" viewBox="0 0 960 500" role="img" aria-label="Animated map of the home network: a rack with a Jio gateway router, gigabit switch, Adreno and Muxi servers, a workstation desk, and a mesh access point serving a laptop and phones including Miao, the main phone.">
+    <defs>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="#ff4fb8" stop-opacity="0"/><stop offset=".5" stop-color="#ff4fb8" stop-opacity=".16"/><stop offset="1" stop-color="#ff4fb8" stop-opacity="0"/></linearGradient>
+    </defs>
+    <rect class="sweep" x="-200" y="0" width="200" height="500" fill="url(#sw)"/>
+
+    <g id="wires"></g>
+
+    <!-- RACK -->
+    <rect class="rack" x="40" y="120" width="230" height="340" rx="6"/>
+    <text class="lab" x="155" y="484">SERVER RACK</text>
+
+    <g class="dev" data-node="gateway"><rect class="box" x="65" y="64" width="180" height="44" rx="5"/>
+      <line class="ant" x1="90" y1="64" x2="84" y2="42"/><line class="ant" x1="220" y1="64" x2="226" y2="42"/>
+      <circle class="led" cx="84" cy="42" r="3"/><circle class="led l2" cx="226" cy="42" r="3"/>
+      <text class="t" x="155" y="83">JIO 6811</text><text class="s" x="155" y="99">GATEWAY · OpenWrt AX6000</text></g>
+
+    <g class="dev" data-node="switch"><rect class="box" x="60" y="136" width="190" height="30" rx="3"/>
+      <text class="s" x="155" y="148">GIGABIT SWITCH</text><line class="ports" x1="74" y1="158" x2="236" y2="158"/></g>
+
+    <g class="dev" data-node="adreno"><rect class="box" x="60" y="184" width="190" height="84" rx="4"/>
+      <text class="t" x="155" y="208">ADRENO</text><text class="s" x="155" y="224">R7 3700X · 32GB · 1TB SSD</text><text class="s" x="155" y="240">Proxmox VE · no GPU</text>
+      <circle class="led" cx="74" cy="196" r="3"/><circle class="led l2" cx="86" cy="196" r="3"/></g>
+
+    <g class="dev" data-node="muxi"><rect class="box" x="60" y="284" width="190" height="130" rx="4"/>
+      <text class="t" x="155" y="307">MUXI</text><text class="s" x="155" y="323">i5 12400F · 16GB · TrueNAS</text><text class="s" x="155" y="337">LSI 16i HBA · 17TB HDD</text>
+      <line class="bays" x1="74" y1="352" x2="236" y2="352"/><line class="bays l2" x1="74" y1="366" x2="236" y2="366"/>
+      <text class="s" x="155" y="390">Jellyfin · qBit · HandBrake</text><text class="s" x="155" y="404">2x 256GB SATA SSD</text>
+      <circle class="led" cx="74" cy="296" r="3"/><circle class="led l2" cx="86" cy="296" r="3"/></g>
+
+    <g class="plan"><rect x="60" y="422" width="190" height="30" rx="4"/><text class="s" x="155" y="441">OPNsense · planned</text></g>
+
+    <!-- WORKSTATION DESK -->
+    <g class="dev" data-node="lixia">
+      <line class="desk" x1="340" y1="380" x2="590" y2="380"/><line class="desk" x1="352" y1="380" x2="352" y2="445"/><line class="desk" x1="578" y1="380" x2="578" y2="445"/>
+      <rect class="box" x="365" y="296" width="116" height="66" rx="3"/><line class="desk" x1="423" y1="362" x2="423" y2="380"/>
+      <rect class="screen" x="371" y="302" width="104" height="54"/>
+      <rect class="box" x="510" y="268" width="50" height="112" rx="4"/><circle class="led" cx="535" cy="284" r="3"/><circle class="led l2" cx="535" cy="296" r="3"/>
+      <text class="t" x="535" y="326">LIXIA</text><text class="s" x="535" y="340">3090</text>
+      <text class="s" x="465" y="410">R5 5600X · 32GB · 2TB NVMe</text><text class="s" x="465" y="424">RX 6750XT + RTX 3090</text><text class="s" x="465" y="438">Ollama · Open WebUI</text>
+    </g>
+
+    <!-- AP + CLIENTS -->
+    <line class="desk" x1="700" y1="214" x2="850" y2="214"/>
+    <g class="dev" data-node="ap"><rect class="box" x="720" y="170" width="110" height="44" rx="5"/>
+      <line class="ant" x1="735" y1="170" x2="729" y2="146"/><line class="ant" x1="815" y1="170" x2="821" y2="146"/>
+      <circle class="led" cx="729" cy="146" r="3"/><circle class="led l2" cx="821" cy="146" r="3"/>
+      <text class="t" x="775" y="190">JIO 6811</text><text class="s" x="775" y="206">MESH AP · AX6000</text></g>
+
+    <g class="dev" data-node="cici"><rect class="box" x="640" y="350" width="80" height="50" rx="3"/><rect class="screen" x="646" y="356" width="68" height="38"/><rect class="box" x="628" y="402" width="104" height="6" rx="2"/>
+      <text class="t" x="680" y="428">CICI</text><text class="s" x="680" y="442">ThinkPad T495</text></g>
+
+    <circle class="halo" cx="782" cy="358" r="34"/>
+    <g class="dev miao" data-node="miao">
+      <polygon class="ear" points="771,336 774,324 782,336"/><polygon class="ear" points="782,336 790,324 793,336"/>
+      <rect class="box" x="770" y="336" width="24" height="44" rx="5"/>
+      <circle class="eye" cx="777" cy="352" r="2.2"/><circle class="eye" cx="787" cy="352" r="2.2"/><polygon class="nose" points="780,358 784,358 782,361"/>
+      <text class="t m" x="782" y="398">MIAO</text><text class="s" x="782" y="411">main phone</text></g>
+    <g class="phone"><rect x="845" y="300" width="20" height="36" rx="4"/><rect x="890" y="352" width="20" height="36" rx="4"/><rect x="852" y="404" width="20" height="36" rx="4"/></g>
+    <text class="s" x="885" y="458">phones · tablets · IoT</text>
+
+    <g id="pulses"></g>
+  </svg>
+  </div>
+  <p class="legend"><i class="k w"></i> wired gigabit (light pulses) &nbsp; <i class="k r"></i> Wi-Fi 6 (radio pulses) &nbsp; <i class="k m"></i> mesh backhaul</p>
+</section>
+
+<section id="term" class="panel">
+  <h2>// terminal</h2>
+  <div id="screen" role="log" aria-live="polite"><div id="out"></div>
+    <div class="row" id="prow"><span class="ps" id="ps"></span><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="terminal input"></div></div>
+</section>
+
+<section id="work" class="panel">
+  <h2>// projects</h2>
+  <div id="featured" class="grid"></div>
+  <h2 class="sub">// all repositories <span class="d">(live from the GitHub API)</span></h2>
+  <div id="repos" class="grid"><p class="d">fetching...</p></div>
+</section>
+</main>
+
+<footer class="d">© LeftelfinX · "Life is the name of being blessed" · <a href="https://github.com/LeftelfinX" target="_blank" rel="noopener">github.com/LeftelfinX</a></footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/terminal.js"></script>
+<script src="assets/js/network.js"></script>
+<script src="assets/js/repos.js"></script>
+</body>
+</html>
