@@ -5,7 +5,7 @@
 
   // Wired links (gigabit). Light pulses travel along each one.
   const WIRED = [
-    { d: "M155,108 V136", s: 1.2 },
+    { d: "M155,128 V136", s: 1.2 },
     { d: "M120,166 V184", s: 1.0 },
     { d: "M205,166 V176 H260 V349 H250", s: 2.6 },
     { d: "M250,145 H300 V465 H535 V380", s: 3.6 }
@@ -18,7 +18,7 @@
   });
 
   // Wireless: mesh backhaul (gateway -> AP) and Wi-Fi to clients (CICI, Miao, other phones).
-  const AP = [775, 214];
+  const AP = [775, 232];
   const CLIENTS = [[680, 350], [782, 336], [855, 300], [900, 352], [862, 404]];
   const pulses = $("pulses");
   const mesh = "M226,42 Q480,-6 729,146";

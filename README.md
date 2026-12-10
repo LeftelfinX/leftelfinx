@@ -36,6 +36,9 @@ My homelab is built from old gaming PC parts: **Proxmox** for virtualization, **
 ### [BASHED](https://github.com/LeftelfinX/BASHED) ![release](https://img.shields.io/github/v/release/LeftelfinX/BASHED) ![stars](https://img.shields.io/github/stars/LeftelfinX/BASHED?style=social)
 A Bash setup script that installs, themes and manages your `.bashrc`, with theme selection, backups and one-command restore of a previous config. Pure raw customization, no extra software. Currently at **Release 1.0**.
 
+### [lxencoder](https://github.com/LeftelfinX/lxencoder) ![stars](https://img.shields.io/github/stars/LeftelfinX/lxencoder?style=social)
+My latest project. Visit the repository for its description, source code and updates.
+
 ### [Docker-Library](https://github.com/LeftelfinX/Docker-Library) ![stars](https://img.shields.io/github/stars/LeftelfinX/Docker-Library?style=social)
 The compose files behind my homelab, one folder per service, plus a `setup-docker.sh` bootstrap:
 
@@ -73,30 +76,6 @@ Links: [compatibility reports & benchmarks](https://github.com/Zagitta/gpu-unloc
 | **MUXI** | NAS / media | i5 12400F · 16 GB DDR4-3200 · LSI 16i HBA · 10 TB + 6 TB + 1 TB HDD · 2× 256 GB SATA SSD | **TrueNAS** · Jellyfin · qBittorrent · HandBrake jobs |
 | **MIAO** 🐈 | Main phone | my daily phone | Wi-Fi 6 on the mesh AP |
 | **Jio 6811 ×2** | Gateway + mesh AP | Custom OpenWrt · AX6000 Wi-Fi 6 | One is the home gateway/router, one is a mesh access point |
-
-### 🌐 Network
-
-```mermaid
-graph TD
-  classDef pink fill:#2a0f33,stroke:#ff4fb8,color:#ff9fdc
-  classDef lav fill:#1c1233,stroke:#b79cff,color:#e6d9ff
-  classDef yel fill:#2b2d08,stroke:#f6ff4a,color:#f6ff4a
-  NET((Internet)) --> GW["Jio 6811 · Gateway<br/>OpenWrt AX6000"]
-  GW ==>|gigabit| SW["Gigabit switch<br/>(upgrade planned)"]
-  SW ==> ADRENO["ADRENO<br/>Proxmox"]
-  SW ==> MUXI["MUXI<br/>TrueNAS"]
-  SW ==> LIXIA["LIXIA<br/>Workstation + AI"]
-  GW -. "wireless mesh backhaul" .-> AP["Jio 6811 · Mesh AP<br/>OpenWrt AX6000"]
-  AP -. "Wi-Fi 6" .-> CICI["CICI<br/>Laptop"]
-  AP -. "Wi-Fi 6" .-> MIAO["MIAO 🐈<br/>main phone"]
-  AP -. "Wi-Fi 6" .-> PH["Other phones · tablets"]
-  GW -.-> OPN["OPNsense<br/>(planned)"]
-  class GW,AP,OPN pink
-  class SW,ADRENO,MUXI,LIXIA,CICI lav
-  class MIAO,PH yel
-```
-
-All three PCs hang off a **gigabit switch** (upgrade planned), and the **Jio 6811 OpenWrt AX6000** routers form a multi-AP mesh for the whole house. **Next up:** an **OPNsense** gateway.
 
 ---
 
